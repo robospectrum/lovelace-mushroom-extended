@@ -57,7 +57,8 @@
     },
     "card": {
       "chips": {
-        "alignment": "Alignment"
+        "alignment": "Alignment",
+        "clear_style": "Clear style"
       },
       "climate": {
         "hvac_modes": "HVAC Modes",

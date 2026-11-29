@@ -292,15 +292,20 @@ export class ClimateModeControl extends LitElement {
     return css`
       :host {
         display: block;
+        --control-height: 36px;
       }
       .container {
         display: flex;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         gap: var(--spacing);
       }
+      .container > mushroom-extended-button {
+        flex: 0 1 calc(var(--control-height) * var(--control-button-ratio));
+        min-width: 0;
+      }
       .mode-control-placeholder {
-        flex: none;
-        width: calc(var(--control-height) * var(--control-button-ratio));
+        flex: 0 1 calc(var(--control-height) * var(--control-button-ratio));
+        min-width: 0;
         height: var(--control-height);
       }
     `;

@@ -155,6 +155,7 @@ const cardConfigStruct = assign(
   object({
     chips: array(chipsConfigStruct),
     alignment: optional(string()),
+    clear_style: optional(boolean()),
   })
 );
 
@@ -221,6 +222,14 @@ export class ChipsCardEditor
             },
           }}
           @value-changed=${this._alignmentChanged}
+        ></ha-selector>
+        <ha-selector
+          .hass=${this.hass}
+          .label=${customLocalize("editor.card.chips.clear_style")}
+          .value=${this._config.clear_style ?? false}
+          .selector=${{ boolean: {} }}
+          .configValue=${"clear_style"}
+          @value-changed=${this._valueChanged}
         ></ha-selector>
       </div>
       <mushroom-chips-card-chips-editor
