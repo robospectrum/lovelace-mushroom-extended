@@ -23,6 +23,7 @@ import { CHIPS_CARD_EDITOR_NAME, CHIPS_CARD_NAME } from "./const";
 export interface ChipsCardConfig extends LovelaceCardConfig {
   chips: LovelaceChipConfig[];
   alignment?: string;
+  clear_style?: boolean;
 }
 
 registerCustomCard({
@@ -87,10 +88,11 @@ export class ChipsCard extends LitElement implements LovelaceCard {
     }
 
     const rtl = computeRTL(this._hass);
+    const clearStyle = this._config.clear_style ? "clear-style" : "";
 
     return html`
       <ha-card>
-        <div class="chip-container ${alignment}" ?rtl=${rtl}>
+        <div class="chip-container ${alignment} ${clearStyle}" ?rtl=${rtl}>
           ${this._config.chips.map((chip) => this.renderChip(chip))}
         </div>
       </ha-card>
@@ -130,6 +132,12 @@ export class ChipsCard extends LitElement implements LovelaceCard {
           justify-content: flex-start;
           flex-wrap: wrap;
           gap: var(--chip-spacing);
+        }
+        .chip-container.clear-style {
+          padding: 0 10px;
+          --chip-border-width: 0px;
+          --chip-box-shadow: none;
+          --chip-background: none;
         }
         .chip-container.align-end {
           justify-content: flex-end;

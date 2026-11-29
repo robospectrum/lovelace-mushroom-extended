@@ -8,10 +8,11 @@ A chips card allows you to put small information at the top of your dashboard
 
 All the options are available in the lovelace editor but you can use `yaml` if you want.
 
-| Name        | Type       | Default  | Description                                                                          |
-| :---------- | :--------- | :------- | :----------------------------------------------------------------------------------- |
-| `alignment` | string     | Optional | Chips alignment (`end`, `center`, `justify`), when empty default behavior is `start` |
-| `chips`     | chip array | Optional | Custom icon                                                                          |
+| Name          | Type       | Default  | Description                                                                          |
+| :------------ | :--------- | :------- | :----------------------------------------------------------------------------------- |
+| `alignment`   | string     | Optional | Chips alignment (`end`, `center`, `justify`), when empty default behavior is `start` |
+| `chips`       | chip array | Optional | Custom icon                                                                          |
+| `clear_style` | boolean    | `false`  | Removes chip backgrounds, borders and shadows; applies `0 10px` container padding     |
 
 ### Action chip
 
